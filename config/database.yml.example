@@ -1,0 +1,18 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+development:
+  <<: *default
+  database: controle_armas_gcm_development
+
+test:
+  <<: *default
+  database: controle_armas_gcm_test
+
+production:
+  <<: *default
+  database: controle_armas_gcm_production
+  username: controle_armas_gcm
+  password: <%= ENV["CONTROLE_ARMAS_GCM_DATABASE_PASSWORD"] %> 
