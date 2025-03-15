@@ -1,9 +1,9 @@
 class UnidadesController < ApplicationController
   before_action :set_unidade, only: [:show, :edit, :update, :destroy]
-  before_action :authenticate_user!
+  before_action :authorize_unidade
 
   def index
-    @unidades = Unidade.all
+    @unidades = Unidade.ativos.order(:nome)
   end
 
   def show
@@ -20,7 +20,7 @@ class UnidadesController < ApplicationController
     @unidade = Unidade.new(unidade_params)
 
     if @unidade.save
-      redirect_to @unidade, notice: 'Unidade foi criada com sucesso.'
+      redirect_to @unidade, notice: 'Unidade cadastrada com sucesso.'
     else
       render :new, status: :unprocessable_entity
     end
@@ -28,15 +28,15 @@ class UnidadesController < ApplicationController
 
   def update
     if @unidade.update(unidade_params)
-      redirect_to @unidade, notice: 'Unidade foi atualizada com sucesso.'
+      redirect_to @unidade, notice: 'Unidade atualizada com sucesso.'
     else
       render :edit, status: :unprocessable_entity
     end
   end
 
   def destroy
-    @unidade.destroy
-    redirect_to unidades_url, notice: 'Unidade foi excluída com sucesso.'
+    @unidade.update(ativo: false)
+    redirect_to unidades_url, notice: 'Unidade removida com sucesso.'
   end
 
   private
@@ -46,6 +46,14 @@ class UnidadesController < ApplicationController
   end
 
   def unidade_params
-    params.require(:unidade).permit(:nome)
+    params.require(:unidade).permit(
+      :nome, :endereco, :telefone, :observacoes
+    )
+  end
+
+  def authorize_unidade
+    unless current_user.admin?
+      redirect_to root_path, alert: 'Você não tem permissão para acessar esta área.'
+    end
   end
 end 

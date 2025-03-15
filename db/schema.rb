@@ -10,64 +10,64 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2024_03_20_000000) do
-  # These are extensions that must be enabled in order to support this database
-  enable_extension "pg_catalog.plpgsql"
-
+ActiveRecord::Schema[7.1].define(version: 2025_03_10_225845) do
   create_table "armas", force: :cascade do |t|
-    t.string "modelo", null: false
-    t.string "registro", null: false
-    t.boolean "emprestada", default: false
+    t.string "numero_serie"
+    t.string "modelo"
+    t.string "calibre"
+    t.integer "unidade_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-  end
-
-  create_table "equipes", force: :cascade do |t|
-    t.string "nome", null: false
-    t.bigint "unidade_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["unidade_id"], name: "index_equipes_on_unidade_id"
+    t.integer "status"
+    t.index ["unidade_id"], name: "index_armas_on_unidade_id"
   end
 
   create_table "guardas", force: :cascade do |t|
-    t.string "nome_completo", null: false
-    t.string "matricula", null: false
-    t.string "numeracao_porte", null: false
-    t.bigint "equipe_id", null: false
+    t.string "nome"
+    t.string "matricula"
+    t.integer "equipe_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["equipe_id"], name: "index_guardas_on_equipe_id"
   end
 
   create_table "movimentacoes", force: :cascade do |t|
-    t.string "armeiro", null: false
-    t.string "matricula_armeiro", null: false
-    t.date "data", null: false
-    t.time "hora", null: false
-    t.integer "tipo", default: 0, null: false
-    t.bigint "arma_id", null: false
-    t.integer "quantidade_balas", default: 0, null: false
-    t.string "calibre_municao", null: false
-    t.integer "quantidade_carregadores", default: 0, null: false
-    t.bigint "guarda_id", null: false
-    t.string "porte_guarda", null: false
-    t.string "matricula_guarda", null: false
-    t.text "justificativa", null: false
+    t.datetime "data_hora"
+    t.integer "tipo"
+    t.integer "arma_id", null: false
+    t.integer "origem_id", null: false
+    t.integer "destino_id", null: false
+    t.integer "guarda_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.datetime "data_movimentacao"
+    t.string "tipo_movimentacao"
+    t.text "observacao"
+    t.string "status"
     t.index ["arma_id"], name: "index_movimentacoes_on_arma_id"
+    t.index ["destino_id"], name: "index_movimentacoes_on_destino_id"
     t.index ["guarda_id"], name: "index_movimentacoes_on_guarda_id"
+    t.index ["origem_id"], name: "index_movimentacoes_on_origem_id"
   end
 
-  create_table "unidades", force: :cascade do |t|
-    t.string "nome", null: false
+  create_table "users", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "email", null: false
+    t.string "role", default: "user"
+    t.string "encrypted_password", null: false
+    t.string "reset_password_token"
+    t.datetime "reset_password_sent_at"
+    t.datetime "remember_created_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["email"], name: "index_users_on_email", unique: true
+    t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
-  add_foreign_key "equipes", "unidades"
+  add_foreign_key "armas", "unidades"
   add_foreign_key "guardas", "equipes"
   add_foreign_key "movimentacoes", "armas"
   add_foreign_key "movimentacoes", "guardas"
+  add_foreign_key "movimentacoes", "unidades", column: "destino_id"
+  add_foreign_key "movimentacoes", "unidades", column: "origem_id"
 end

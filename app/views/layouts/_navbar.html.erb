@@ -1,0 +1,57 @@
+<nav class="bg-gradient-to-r from-blue-900 to-blue-800">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex h-16 items-center justify-between">
+      <div class="flex items-center">
+        <div class="hidden md:block">
+          <div class="ml-10 flex items-baseline space-x-4">
+            <%= link_to root_path, class: "text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium" do %>
+              <i class="fas fa-home mr-2"></i>Início
+            <% end %>
+
+            <%= link_to armas_path, class: "text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium" do %>
+              <i class="fas fa-gun mr-2"></i>Armas
+            <% end %>
+
+            <%= link_to guardas_path, class: "text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium" do %>
+              <i class="fas fa-user-shield mr-2"></i>Guardas
+            <% end %>
+
+            <%= link_to unidades_path, class: "text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium" do %>
+              <i class="fas fa-building mr-2"></i>Unidades
+            <% end %>
+
+            <%= link_to equipes_path, class: "text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium" do %>
+              <i class="fas fa-users mr-2"></i>Equipes
+            <% end %>
+
+            <%= link_to movimentacoes_path, class: "text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium" do %>
+              <i class="fas fa-exchange-alt mr-2"></i>Movimentações
+            <% end %>
+          </div>
+        </div>
+      </div>
+      <div class="hidden md:block">
+        <div class="ml-4 flex items-center md:ml-6">
+          <% if user_signed_in? %>
+            <div class="relative ml-3">
+              <div class="flex items-center">
+                <span class="text-white mr-4"><%= current_user.email %></span>
+                <%= button_to destroy_user_session_path, method: :delete, class: "text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium" do %>
+                  <i class="fas fa-sign-out-alt mr-2"></i>Sair
+                <% end %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<header class="bg-white shadow">
+  <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+    <h1 class="text-3xl font-bold tracking-tight text-gray-900">
+      Sistema de Controle Bélico
+    </h1>
+  </div>
+</header>

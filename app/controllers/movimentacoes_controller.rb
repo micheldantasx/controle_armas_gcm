@@ -1,9 +1,9 @@
 class MovimentacoesController < ApplicationController
   before_action :set_movimentacao, only: [:show, :edit, :update, :destroy]
-  before_action :authenticate_user!
+  before_action :authorize_movimentacao
 
   def index
-    @movimentacoes = Movimentacao.all
+    @movimentacoes = Movimentacao.ativos.includes(:arma, :guarda, :user).order(created_at: :desc)
   end
 
   def show
@@ -11,6 +11,7 @@ class MovimentacoesController < ApplicationController
 
   def new
     @movimentacao = Movimentacao.new
+    @movimentacao.data_movimentacao = Time.current
   end
 
   def edit
@@ -18,9 +19,10 @@ class MovimentacoesController < ApplicationController
 
   def create
     @movimentacao = Movimentacao.new(movimentacao_params)
+    @movimentacao.user = current_user
 
     if @movimentacao.save
-      redirect_to @movimentacao, notice: 'Movimentação foi criada com sucesso.'
+      redirect_to @movimentacao, notice: 'Movimentação registrada com sucesso.'
     else
       render :new, status: :unprocessable_entity
     end
@@ -28,15 +30,15 @@ class MovimentacoesController < ApplicationController
 
   def update
     if @movimentacao.update(movimentacao_params)
-      redirect_to @movimentacao, notice: 'Movimentação foi atualizada com sucesso.'
+      redirect_to @movimentacao, notice: 'Movimentação atualizada com sucesso.'
     else
       render :edit, status: :unprocessable_entity
     end
   end
 
   def destroy
-    @movimentacao.destroy
-    redirect_to movimentacoes_url, notice: 'Movimentação foi excluída com sucesso.'
+    @movimentacao.update(ativo: false)
+    redirect_to movimentacoes_url, notice: 'Movimentação removida com sucesso.'
   end
 
   private
@@ -47,19 +49,14 @@ class MovimentacoesController < ApplicationController
 
   def movimentacao_params
     params.require(:movimentacao).permit(
-      :armeiro,
-      :matricula_armeiro,
-      :data,
-      :hora,
-      :tipo,
-      :arma_id,
-      :quantidade_balas,
-      :calibre_municao,
-      :quantidade_carregadores,
-      :guarda_id,
-      :porte_guarda,
-      :matricula_guarda,
-      :justificativa
+      :arma_id, :guarda_id, :tipo, :status,
+      :data_movimentacao, :data_devolucao, :observacoes
     )
+  end
+
+  def authorize_movimentacao
+    unless current_user.admin? || current_user.movimentacao?
+      redirect_to root_path, alert: 'Você não tem permissão para acessar esta área.'
+    end
   end
 end 

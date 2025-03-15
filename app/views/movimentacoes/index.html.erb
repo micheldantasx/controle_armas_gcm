@@ -1,37 +1,66 @@
-<div class="bg-white shadow rounded-lg">
+<div class="bg-white shadow overflow-hidden sm:rounded-lg">
   <div class="px-4 py-5 sm:px-6 flex justify-between items-center">
-    <h2 class="text-lg font-medium text-gray-900">Movimentações</h2>
-    <%= link_to "Nova Movimentação", new_movimentacao_path, class: "inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" %>
+    <div>
+      <h3 class="text-lg leading-6 font-medium text-gray-900">Movimentações de Armas</h3>
+      <p class="mt-1 max-w-2xl text-sm text-gray-500">Listagem de todas as movimentações de armas registradas no sistema.</p>
+    </div>
+    <%= link_to new_movimentacao_path, class: "inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700" do %>
+      <i class="fas fa-plus mr-2"></i>Nova Movimentação
+    <% end %>
   </div>
 
   <div class="border-t border-gray-200">
-    <ul class="divide-y divide-gray-200">
-      <% @movimentacoes.each do |movimentacao| %>
-        <li class="px-4 py-4 sm:px-6">
-          <div class="flex items-center justify-between">
-            <div class="flex-1 min-w-0">
-              <p class="text-sm font-medium text-blue-600 truncate">
-                <%= movimentacao.arma.modelo %> - <%= movimentacao.tipo.titleize %>
-              </p>
-              <p class="text-sm text-gray-500">
-                Guarda: <%= movimentacao.guarda.nome_completo %> | 
-                Armeiro: <%= movimentacao.armeiro %> |
-                Data: <%= l movimentacao.data, format: :long %> |
-                Hora: <%= l movimentacao.hora, format: :short %>
-              </p>
-              <p class="text-sm text-gray-500">
-                Quantidade de Balas: <%= movimentacao.quantidade_balas %> |
-                Calibre: <%= movimentacao.calibre_municao %> |
-                Carregadores: <%= movimentacao.quantidade_carregadores %>
-              </p>
-            </div>
-            <div class="ml-2 flex-shrink-0 flex">
-              <%= link_to "Editar", edit_movimentacao_path(movimentacao), class: "text-blue-600 hover:text-blue-900 mr-3" %>
-              <%= button_to "Excluir", movimentacao_path(movimentacao), method: :delete, class: "text-red-600 hover:text-red-900", data: { confirm: "Tem certeza?" } %>
-            </div>
-          </div>
-        </li>
-      <% end %>
-    </ul>
+    <div class="overflow-x-auto">
+      <table class="min-w-full divide-y divide-gray-200">
+        <thead class="bg-gray-50">
+          <tr>
+            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Data/Hora</th>
+            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Arma</th>
+            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Origem</th>
+            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Destino</th>
+            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Guarda</th>
+            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ações</th>
+          </tr>
+        </thead>
+        <tbody class="bg-white divide-y divide-gray-200">
+          <% @movimentacoes.each do |movimentacao| %>
+            <tr>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                <%= l movimentacao.data_movimentacao, format: :short if movimentacao.data_movimentacao %>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                <%= movimentacao.arma.numero_serie %>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                <%= movimentacao.origem.nome %>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                <%= movimentacao.destino.nome %>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                <%= movimentacao.guarda.nome %>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap">
+                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full <%= movimentacao.status == 'concluída' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800' %>">
+                  <%= movimentacao.status %>
+                </span>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                <%= link_to movimentacao_path(movimentacao), class: "text-indigo-600 hover:text-indigo-900 mr-3" do %>
+                  <i class="fas fa-eye"></i>
+                <% end %>
+                <%= link_to edit_movimentacao_path(movimentacao), class: "text-yellow-600 hover:text-yellow-900 mr-3" do %>
+                  <i class="fas fa-edit"></i>
+                <% end %>
+                <%= button_to movimentacao_path(movimentacao), method: :delete, class: "text-red-600 hover:text-red-900 inline-block", data: { confirm: "Tem certeza?" } do %>
+                  <i class="fas fa-trash"></i>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
   </div>
-</div> 
+</div>

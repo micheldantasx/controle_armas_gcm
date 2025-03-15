@@ -7,9 +7,6 @@
 # Ignore bundler config.
 /.bundle
 
-# Ignore all environment files.
-/.env*
-
 # Ignore all logfiles and tempfiles.
 /log/*
 /tmp/*
@@ -21,14 +18,39 @@
 !/tmp/pids/
 !/tmp/pids/.keep
 
-# Ignore storage (uploaded files in development and any SQLite databases).
+# Ignore uploaded files in development.
 /storage/*
 !/storage/.keep
 /tmp/storage/*
 !/tmp/storage/
 !/tmp/storage/.keep
 
-/public/assets
-
 # Ignore master key for decrypting credentials and more.
 /config/master.key
+
+# Ignore node modules
+/node_modules
+
+# Ignore yarn files
+/yarn-error.log
+.yarn-integrity
+
+# Ignore database files
+/db/*.sqlite3
+/db/*.sqlite3-*
+
+# Ignore environment files
+.env
+.env.*
+
+# Ignore public assets
+/public/assets
+/public/packs
+/public/packs-test
+
+# Ignore coverage reports
+/coverage
+
+# Ignore system files
+.DS_Store
+Thumbs.db

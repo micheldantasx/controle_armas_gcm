@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom styles */
+.bg-logo {
+  background-image: url('https://raw.githubusercontent.com/prefeiturademossoro/prefeiturademossoro.github.io/main/assets/images/logo-prefeitura-de-mossoro.png');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 30%;
+  background-attachment: fixed;
+  background-color: rgba(243, 244, 246, 0.95);
+}
+
+.content-overlay {
+  background-color: rgba(255, 255, 255, 0.97);
+} 

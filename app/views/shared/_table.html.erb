@@ -1,0 +1,31 @@
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h5 class="card-title mb-0"><%= title %></h5>
+    <%= link_to new_path, class: "btn btn-primary" do %>
+      <i class="fas fa-plus"></i> Novo
+    <% end %>
+  </div>
+  
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table table-hover">
+        <thead>
+          <tr>
+            <%= yield :header %>
+            <th width="150">Ações</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <%= yield :body %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <% if defined?(pagy) %>
+    <div class="card-footer">
+      <%== pagy_bootstrap_nav(pagy) %>
+    </div>
+  <% end %>
+</div> 

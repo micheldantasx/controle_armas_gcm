@@ -1,0 +1,14 @@
+<div class="btn-group">
+  <%= link_to resource_path, class: "btn btn-sm btn-info", title: "Visualizar", data: { bs_toggle: "tooltip" } do %>
+    <i class="fas fa-eye"></i>
+  <% end %>
+  
+  <%= link_to edit_resource_path, class: "btn btn-sm btn-warning", title: "Editar", data: { bs_toggle: "tooltip" } do %>
+    <i class="fas fa-edit"></i>
+  <% end %>
+  
+  <%= button_to resource_path, method: :delete, class: "btn btn-sm btn-danger", title: "Excluir", 
+                data: { bs_toggle: "tooltip", turbo_confirm: "Tem certeza?" } do %>
+    <i class="fas fa-trash"></i>
+  <% end %>
+</div> 

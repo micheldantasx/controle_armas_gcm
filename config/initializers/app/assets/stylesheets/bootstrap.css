@@ -1,0 +1,44 @@
+/*
+ *= require bootstrap/dist/css/bootstrap.min
+ */
+
+/* Custom Bootstrap overrides */
+:root {
+    --bs-primary: #1a56db;
+    --bs-secondary: #4b5563;
+    --bs-success: #059669;
+    --bs-danger: #dc2626;
+    --bs-info: #3b82f6;
+    --bs-warning: #d97706;
+    --bs-light: #f3f4f6;
+    --bs-dark: #111827;
+  }
+  
+  /* Additional Bootstrap customizations */
+  .btn-primary {
+    background-color: var(--bs-primary);
+    border-color: var(--bs-primary);
+  }
+  
+  .btn-primary:hover {
+    background-color: #1e40af;
+    border-color: #1e40af;
+  }
+  
+  .card {
+    border: none;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+  
+  .navbar {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+  
+  .table {
+    margin-bottom: 0;
+  }
+  
+  .form-control:focus {
+    border-color: var(--bs-primary);
+    box-shadow: 0 0 0 0.25rem rgba(26, 86, 219, 0.25);
+  }

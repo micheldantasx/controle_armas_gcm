@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Sistema de Controle Bélico - GCM Mossoró</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <style>
+      .bg-logo {
+        background-image: url('https://raw.githubusercontent.com/prefeiturademossoro/prefeiturademossoro.github.io/main/assets/images/logo-prefeitura-de-mossoro.png');
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: 30%;
+        background-attachment: fixed;
+        background-color: rgba(243, 244, 246, 0.95);
+      }
+      .content-overlay {
+        background-color: rgba(255, 255, 255, 0.97);
+      }
+    </style>
+  </head>
+
+  <body class="bg-logo min-h-screen flex flex-col">
+    <div class="content-overlay flex-grow flex flex-col">
+      <header class="bg-gradient-to-r from-blue-900 to-blue-800 shadow-lg py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center">
+            <h1 class="text-2xl font-bold text-white">Guarda Municipal de Mossoró</h1>
+            <p class="text-blue-100">Sistema de Controle Bélico</p>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-grow container mx-auto px-4 py-8">
+        <%= yield %>
+      </main>
+
+      <footer class="bg-gray-800 text-white py-4">
+        <div class="container mx-auto px-4 text-center">
+          <p>&copy; <%= Time.current.year %> Guarda Municipal de Mossoró - Todos os direitos reservados</p>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html> 

@@ -1,83 +1,78 @@
-<div class="bg-white shadow rounded-lg">
-  <div class="px-4 py-5 sm:px-6 flex justify-between items-center">
-    <h2 class="text-lg font-medium text-gray-900">Detalhes da Movimentação</h2>
-    <div class="flex space-x-3">
-      <%= link_to "Editar", edit_movimentacao_path(@movimentacao), class: "inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" %>
-      <%= link_to "Voltar", movimentacoes_path, class: "inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" %>
+<div class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+  <div class="md:flex md:items-center md:justify-between md:space-x-5">
+    <div class="flex items-start space-x-5">
+      <div class="pt-1.5">
+        <h1 class="text-2xl font-bold text-gray-900">Detalhes da Movimentação</h1>
+        <p class="text-sm font-medium text-gray-500">Informações completas sobre a movimentação.</p>
+      </div>
+    </div>
+    <div class="mt-4 flex flex-shrink-0 md:ml-4 md:mt-0">
+      <%= link_to edit_movimentacao_path(@movimentacao), class: "inline-flex items-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50" do %>
+        <svg class="-ml-0.5 mr-1.5 h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor">
+          <path d="M2.695 14.763l-1.262 3.154a.5.5 0 00.65.65l3.155-1.262a4 4 0 001.343-.885L17.5 5.5a2.121 2.121 0 00-3-3L3.58 13.42a4 4 0 00-.885 1.343z"/>
+        </svg>
+        Editar
+      <% end %>
+      
+      <%= link_to movimentacao_path(@movimentacao), 
+          data: { turbo_method: :delete, turbo_confirm: "Tem certeza que deseja excluir esta movimentação?" },
+          class: "ml-3 inline-flex items-center rounded-md bg-red-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-red-700" do %>
+        <svg class="-ml-0.5 mr-1.5 h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M8.75 1A2.75 2.75 0 006 3.75v.443c-.795.077-1.584.176-2.365.298a.75.75 0 10.23 1.482l.149-.022.841 10.518A2.75 2.75 0 007.596 19h4.807a2.75 2.75 0 002.742-2.53l.841-10.52.149.023a.75.75 0 00.23-1.482A41.03 41.03 0 0014 4.193V3.75A2.75 2.75 0 0011.25 1h-2.5zM10 4c.84 0 1.673.025 2.5.075V3.75c0-.69-.56-1.25-1.25-1.25h-2.5c-.69 0-1.25.56-1.25 1.25v.325C8.327 4.025 9.16 4 10 4zM8.58 7.72a.75.75 0 00-1.5.06l.3 7.5a.75.75 0 101.5-.06l-.3-7.5zm4.34.06a.75.75 0 10-1.5-.06l-.3 7.5a.75.75 0 101.5.06l.3-7.5z" clip-rule="evenodd"/>
+        </svg>
+        Excluir
+      <% end %>
     </div>
   </div>
 
-  <div class="border-t border-gray-200">
-    <dl>
-      <div class="bg-gray-50 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
-        <dt class="text-sm font-medium text-gray-500">Arma</dt>
-        <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
-          <%= @movimentacao.arma.modelo %> - <%= @movimentacao.arma.registro %>
-        </dd>
-      </div>
+  <div class="mt-8 bg-white shadow sm:rounded-lg">
+    <div class="px-4 py-5 sm:p-6">
+      <dl class="grid grid-cols-1 gap-x-4 gap-y-8 sm:grid-cols-2">
+        <div class="sm:col-span-1">
+          <dt class="text-sm font-medium text-gray-500">Data da Movimentação</dt>
+          <dd class="mt-1 text-sm text-gray-900"><%= l @movimentacao.data_movimentacao, format: :long %></dd>
+        </div>
 
-      <div class="bg-white px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
-        <dt class="text-sm font-medium text-gray-500">Tipo</dt>
-        <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
-          <%= @movimentacao.tipo.titleize %>
-        </dd>
-      </div>
+        <div class="sm:col-span-1">
+          <dt class="text-sm font-medium text-gray-500">Tipo</dt>
+          <dd class="mt-1">
+            <span class="inline-flex items-center rounded-md px-2 py-1 text-xs font-medium <%= @movimentacao.tipo_movimentacao == 'Retirada' ? 'bg-yellow-100 text-yellow-800' : 'bg-green-100 text-green-800' %>">
+              <%= @movimentacao.tipo_movimentacao %>
+            </span>
+          </dd>
+        </div>
 
-      <div class="bg-gray-50 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
-        <dt class="text-sm font-medium text-gray-500">Data e Hora</dt>
-        <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
-          <%= l @movimentacao.data, format: :long %> às <%= l @movimentacao.hora, format: :short %>
-        </dd>
-      </div>
+        <div class="sm:col-span-1">
+          <dt class="text-sm font-medium text-gray-500">Arma</dt>
+          <dd class="mt-1 text-sm text-gray-900">
+            <%= link_to arma_path(@movimentacao.arma), class: "text-indigo-600 hover:text-indigo-900" do %>
+              <%= @movimentacao.arma.numero_serie %>
+            <% end %>
+          </dd>
+        </div>
 
-      <div class="bg-white px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
-        <dt class="text-sm font-medium text-gray-500">Guarda</dt>
-        <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
-          <%= @movimentacao.guarda.nome_completo %> - Matrícula: <%= @movimentacao.matricula_guarda %>
-        </dd>
-      </div>
+        <div class="sm:col-span-1">
+          <dt class="text-sm font-medium text-gray-500">Guarda</dt>
+          <dd class="mt-1 text-sm text-gray-900">
+            <%= link_to guarda_path(@movimentacao.guarda), class: "text-indigo-600 hover:text-indigo-900" do %>
+              <%= @movimentacao.guarda.nome %>
+            <% end %>
+          </dd>
+        </div>
 
-      <div class="bg-gray-50 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
-        <dt class="text-sm font-medium text-gray-500">Porte do Guarda</dt>
-        <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
-          <%= @movimentacao.porte_guarda %>
-        </dd>
-      </div>
+        <div class="sm:col-span-2">
+          <dt class="text-sm font-medium text-gray-500">Observação</dt>
+          <dd class="mt-1 text-sm text-gray-900">
+            <%= @movimentacao.observacao.present? ? @movimentacao.observacao : "Nenhuma observação registrada" %>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </div>
 
-      <div class="bg-white px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
-        <dt class="text-sm font-medium text-gray-500">Armeiro</dt>
-        <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
-          <%= @movimentacao.armeiro %> - Matrícula: <%= @movimentacao.matricula_armeiro %>
-        </dd>
-      </div>
-
-      <div class="bg-gray-50 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
-        <dt class="text-sm font-medium text-gray-500">Quantidade de Balas</dt>
-        <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
-          <%= @movimentacao.quantidade_balas %>
-        </dd>
-      </div>
-
-      <div class="bg-white px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
-        <dt class="text-sm font-medium text-gray-500">Calibre da Munição</dt>
-        <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
-          <%= @movimentacao.calibre_municao %>
-        </dd>
-      </div>
-
-      <div class="bg-gray-50 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
-        <dt class="text-sm font-medium text-gray-500">Quantidade de Carregadores</dt>
-        <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
-          <%= @movimentacao.quantidade_carregadores %>
-        </dd>
-      </div>
-
-      <div class="bg-white px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
-        <dt class="text-sm font-medium text-gray-500">Justificativa</dt>
-        <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
-          <%= @movimentacao.justificativa %>
-        </dd>
-      </div>
-    </dl>
+  <div class="mt-6">
+    <%= link_to movimentacoes_path, class: "text-sm font-medium text-indigo-600 hover:text-indigo-500" do %>
+      <span aria-hidden="true">&larr;</span> Voltar para lista
+    <% end %>
   </div>
 </div> 
